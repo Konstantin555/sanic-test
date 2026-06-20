@@ -1,0 +1,67 @@
+[project]
+name = "sanic-payments"
+version = "0.1.0"
+description = "Асинхронное REST API: пользователи, счета и платежи (тестовое задание)"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "sanic>=25.12",
+    "sanic-ext>=24.12",
+    "sqlalchemy[asyncio]>=2.0.51",
+    "asyncpg>=0.31",
+    "alembic>=1.18",
+    "pydantic>=2.13",
+    "pydantic-settings>=2.7",
+    "pyjwt>=2.10",
+    "argon2-cffi>=23.1",
+]
+
+[tool.uv]
+# Проект — приложение, а не устанавливаемый пакет: uv sync ставит только
+# зависимости, код запускается из рабочей директории (без build-backend).
+package = false
+
+[dependency-groups]
+# dev-зависимости (uv): линтеры, типизация, тесты
+dev = [
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "pytest>=8.3",
+    "pytest-asyncio>=0.25",
+    "sanic-testing>=24.6",
+    "httpx>=0.28",
+]
+
+# ---------------------------------------------------------------------------
+# Конфигурация инструментов качества кода
+# ---------------------------------------------------------------------------
+
+[tool.ruff]
+# Длина строки и целевая версия Python для линтера/форматтера.
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+# Базовый, но осмысленный набор правил: pyflakes(F), pycodestyle(E/W),
+# isort(I), pyupgrade(UP), bugbear(B), comprehensions(C4), naming(N).
+select = ["E", "W", "F", "I", "UP", "B", "C4", "N"]
+
+[tool.ruff.lint.per-file-ignores]
+# В миграциях Alembic допускаем автогенерированный стиль.
+"migrations/*" = ["E501"]
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+# Сторонние пакеты без аннотаций не должны ломать проверку нашего кода.
+ignore_missing_imports = true
+# Декораторы Sanic (@app.on_request, @app.before_server_start и т.п.) не
+# типизированы во фреймворке — не считаем это ошибкой нашего кода.
+disallow_untyped_decorators = false
+plugins = ["pydantic.mypy"]
+
+[tool.pytest.ini_options]
+# Включаем async-режим pytest-asyncio: каждый async-тест запускается автоматически.
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-ra -q"

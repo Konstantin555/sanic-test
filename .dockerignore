@@ -1,0 +1,13 @@
+# Не копируем в образ лишнее
+.git/
+.gitignore
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.idea/
+.vscode/
+.env
+tests/

@@ -1,0 +1,20 @@
+# Виртуальное окружение / артефакты сборки
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Секреты и локальная конфигурация
+.env
+
+# Кеши инструментов
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# IDE / ОС
+.idea/
+.vscode/
+.DS_Store
